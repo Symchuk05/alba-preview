@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alba Booking - документация и проект</title>
+<style>
+  :root { --ink:#111827; --muted:#6b7280; --rule:#e5e7eb; --accent:#0f766e; --bg:#ffffff; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font: 16px/1.6 -apple-system, "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 72px; }
+  .kicker { color: var(--accent); font-size: 12px; font-weight: 600; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 10px 0 12px; font-weight: 800; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
+  .date { color: var(--muted); font-size: 13px; margin: 0 0 40px; }
+  .rule { height: 1px; background: var(--rule); margin: 40px 0; border: 0; }
+  h2 { font-size: 12px; letter-spacing: .12em; color: var(--accent); margin: 0 0 14px; font-weight: 700; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    border: 1px solid var(--rule); border-radius: 14px; padding: 20px 22px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .t { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .card .d { color: var(--muted); font-size: 13.5px; }
+  .card .meta { color: var(--accent); font-size: 12px; margin-top: 12px; letter-spacing: .04em; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  figure { margin: 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { color: var(--muted); font-size: 12px; padding: 9px 12px; border-top: 1px solid var(--rule); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+  .fact .v { font-size: 26px; font-weight: 800; color: var(--accent); letter-spacing: -.02em; }
+  .fact .k { color: var(--muted); font-size: 13px; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); font-size: 14px; }
+  footer { color: var(--muted); font-size: 12.5px; }
+  code { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 13px; background: #f6f7f8; padding: 2px 6px; border-radius: 5px; }
+
+/* SDEV credit badge */
+/* SDEV credit badge. Default variant is for dark footers; add --on-light for light ones. */
+.sdev-credit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 16px;
+  white-space: nowrap;
+}
+
+.sdev-glass-badge {
+  --sdev-fg: #f8fafc;
+  --sdev-bg: rgba(255, 255, 255, 0.04);
+  --sdev-border: rgba(255, 255, 255, 0.12);
+  --sdev-label: rgba(255, 255, 255, 0.48);
+  --sdev-arrow: rgba(96, 165, 250, 0.85);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  min-height: 30px;
+  border: 1px solid var(--sdev-border);
+  border-radius: 9999px;
+  background: var(--sdev-bg);
+  color: var(--sdev-fg);
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) contrast(108%);
+  backdrop-filter: blur(28px) saturate(210%) contrast(108%);
+  box-shadow:
+    inset 0 1px 1.2px rgba(255, 255, 255, 0.35),
+    inset 0 -1.2px 1.8px rgba(0, 0, 0, 0.45),
+    0 8px 24px -4px rgba(0, 0, 0, 0.4);
+  transition: background 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sdev-glass-badge:hover {
+  background: rgba(30, 58, 138, 0.4);
+  border-color: rgba(96, 165, 250, 0.55);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+    0 10px 28px -4px rgba(37, 99, 235, 0.35);
+}
+
+.sdev-glass-badge:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.sdev-glass-badge__logo {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sdev-glass-badge:hover .sdev-glass-badge__logo {
+  transform: rotate(12deg) scale(1.12);
+}
+
+.sdev-glass-badge__label {
+  color: var(--sdev-label);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+
+.sdev-glass-badge:hover .sdev-glass-badge__label {
+  color: var(--sdev-fg);
+}
+
+.sdev-glass-badge__name {
+  color: var(--sdev-fg);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sdev-glass-badge__arrow {
+  color: var(--sdev-arrow);
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.22s, color 0.22s;
+}
+
+.sdev-glass-badge:hover .sdev-glass-badge__arrow {
+  color: #60a5fa;
+  transform: translate(1.5px, -1.5px);
+}
+
+/* Light footer variant. */
+.sdev-glass-badge--on-light {
+  --sdev-fg: #0f172a;
+  --sdev-bg: rgba(15, 23, 42, 0.04);
+  --sdev-border: rgba(15, 23, 42, 0.14);
+  --sdev-label: rgba(15, 23, 42, 0.62);
+  --sdev-arrow: #2563eb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 6px 18px -6px rgba(15, 23, 42, 0.22);
+}
+
+.sdev-glass-badge--on-light:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 22px -6px rgba(37, 99, 235, 0.28);
+}
+
+.sdev-glass-badge--on-light .sdev-glass-badge__logo {
+  filter: none;
+}
+
+@media (max-width: 820px) {
+  .sdev-glass-badge {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sdev-glass-badge {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Alba Booking</div>
+  <h1>Помощник бронирования<br>падел-кортов</h1>
+  <p class="sub">Bodø Golfsenter · albaplay.com · Windows · версия 0.6.1</p>
+  <p class="date">28 ноября 2026 · документация и исходный код</p>
+
+  <h2>МАТЕРИАЛЫ</h2>
+  <div class="cards">
+    <a class="card" href="AlbaBooking-guide.pdf">
+      <div class="t">Инструкция (PDF)</div>
+      <div class="d">Экраны, порядок работы, результаты проверки, ограничения.</div>
+      <div class="meta">4 страницы · 670 КБ</div>
+    </a>
+    <a class="card" href="alba-booking-source.zip">
+      <div class="t">Исходный код (ZIP)</div>
+      <div class="d">Пакет <code>alba_booking</code>, удержание, наблюдение, тесты, PLAN.md и README.</div>
+      <div class="meta">Python 3.10+ · Playwright для брони</div>
+    </a>
+    <a class="card" href="AlbaBooking-latest.zip">
+      <div class="t">Свежая сборка (ZIP) - 0.6.1</div>
+      <div class="d">Pay now нажимается сам, вход виден по e-mail, кнопка «Создать .exe», часы выбираются Ctrl/Shift в списке, цикл держит слот до конца брони (12:00-13:00 до 13:00).</div>
+      <div class="meta">обновлено 28.11.2026 · качайте этот файл</div>
+    </a>
+  </div>
+
+  <hr class="rule">
+
+  <h2>ЧТО УЖЕ РАБОТАЕТ</h2>
+  <div class="facts">
+    <div class="fact"><div class="v">2</div><div class="k">корта: Double и Single Padel</div></div>
+    <div class="fact"><div class="v">68</div><div class="k">тестов: авто и живые проверки сайта</div></div>
+    <div class="fact"><div class="v">10:00</div><div class="k">окно оплаты, удержание, наблюдение</div></div>
+  </div>
+  <p class="note">Слоты читаются из публичного API сайта, вход и оформление - в отдельном профиле браузера.
+  Удержание обновляет оформление до конца окна, наблюдение сигналит об освободившихся слотах. Нужен один вход в аккаунт - дальше всё само. Pay now нажимается автоматически: именно он создает бронь и запускает 10 минут. Можно держать слот до указанной даты и времени - цикл сам обновляется.</p>
+
+  <hr class="rule">
+
+  <h2>ЭКРАНЫ</h2>
+  <div class="shots">
+    <figure><img src="screenshots/01-main-double.png" alt="Главное окно"><figcaption>Главное окно, Double Padel</figcaption></figure>
+    <figure><img src="screenshots/02-single-padel.png" alt="Single Padel"><figcaption>Single Padel, другая цена</figcaption></figure>
+    <figure><img src="screenshots/03-payment-timer.png" alt="Таймер"><figcaption>Слот выбран, таймер идёт</figcaption></figure>
+    <figure><img src="screenshots/04-cli.png" alt="Консоль"><figcaption>Консольный режим</figcaption></figure>
+  </div>
+
+  <hr class="rule">
+
+  <h2>ЗАПУСК</h2>
+  <p><code>pip install -r requirements.txt</code> · <code>python main.py</code><br>
+  Сборка Windows: <code>pyinstaller alba_booking.spec</code></p>
+
+  <hr class="rule">
+  <footer>
+    Alba Booking · этап 1-2 · проект Freelancehunt 1667096 · версия 0.6.1<br>
+    Ссылка живёт на этом сервере: <code>84-235-173-200.sslip.io/alba/</code>
+    <div class="sdev-credit"><a class="sdev-glass-badge sdev-glass-badge--on-light" href="https://s-dev.tech" target="_blank" rel="noopener noreferrer nofollow" title="SDEV Center - разработка цифровых экосистем и веб-решений"><img class="sdev-glass-badge__logo" src="sdev-logo.svg" alt="" width="15" height="15"><span class="sdev-glass-badge__label">Розробка сайту -</span><span class="sdev-glass-badge__name">s-dev.tech</span><span class="sdev-glass-badge__arrow" aria-hidden="true">↗</span></a></div>
+  </footer>
+</div>
+</body>
+</html>
